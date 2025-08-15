@@ -1,0 +1,35 @@
+crawl_task:
+  description: >
+    Seacrh on internet like this "{company} products page" and get the correct urls of page Product of {company}.
+    Choose only one url from the tool result that best represent the products.
+    Choose the {company}'s url that is most focused on product releases and updates, not developer integration or API documentation.
+    The chosen url should be correct and accurate like how tools accepted. Pass that url as argument in fast_web_cawler.
+    And then do all the same for services page as we did for products first search and then crawl.
+  expected_output: >
+    A clean, structured dataset like with headings and paragraphs and bullet points whatever bt it should be good.
+  agent: crawler_agent
+  
+
+news_task:
+  description: >
+    Conduct proper seacrh for the {company}.The seacrh should be like in the sense of competitor that can help
+    to gain beneficial insights like {company}'s aim,goals,controversory etc.
+  expected_output: >
+    The seacrh results in aproper structured way.
+  agent: news_agent
+
+
+summary_task:
+  description: >
+    Analyze and synthesize findings from both the crawl and news research tasks to produce a
+    comprehensive competitive intelligence brief on {company}. Identify notable patterns,
+    competitive advantages, risks, and strategic signals. Provide a balanced view that highlights
+    opportunities and threats in the current market context.
+  expected_output: >
+    A 3–5 paragraph executive-ready intelligence brief, divided into:
+    - Key Website Findings
+    - Recent News Insights
+    - Strategic Analysis
+    The brief must be clear, insightful, actionable, and ready for direct inclusion in a leadership
+    report.
+  agent: summarizer_agent
